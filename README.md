@@ -2,6 +2,8 @@
 
 Central de coordenação para vários projetos e duas sessões do Codex. O GitHub guarda as tarefas, decisões e entregas. Cada conta abre a sua sessão e recebe o link ou o conteúdo da tarefa. Os chats do ChatGPT também podem produzir especificações, critérios de aceite e análises para registrar nas issues.
 
+Para testar a passagem de trabalho entre as duas contas e cadastrar os Dots, siga o [piloto da central](docs/central.md).
+
 ## Comece aqui
 
 1. Em cada conta do Codex, conecte o GitHub e confirme acesso ao Gênesis e aos projetos autorizados. Para coordenar trabalho confidencial, use um repositório privado para as issues e os documentos da entrega. Se usar identidades GitHub diferentes, dê acesso a ambas.

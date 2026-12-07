@@ -5,3 +5,4 @@
 - Antes de ampliar o escopo ou editar arquivos reservados por outra tarefa, registre a dependência na issue e combine a ordem com o responsável.
 - Informe no PR os testes executados, os resultados e as verificações pendentes. Para repassar o trabalho, use a skill `genesis-handoff`.
 - Mantenha credenciais fora de issues, PRs e arquivos. Deixe a integração final para o responsável pelo projeto.
+- Para o teste de colaboração entre contas e o cadastro de Dots, consulte `docs/central.md`.
