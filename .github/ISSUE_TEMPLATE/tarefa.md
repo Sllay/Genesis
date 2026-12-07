@@ -1,16 +1,18 @@
 ---
 name: Tarefa do Gênesis
-about: Planejar uma entrega e distribuir o trabalho entre sessões
+about: Organizar uma entrega com responsável, revisão e verificação
 ---
 
-## Resultado esperado
+**Responsável:**
+**Estado:** pronta
+**Próxima ação:**
+**Central e projeto:**
+**Repositório, branch e SHA:**
 
-## Projeto e revisão base
+## Resultado esperado e escopo
 
-## Sessão responsável e papel
-
-## Escopo e dependências
+## Dependências
 
 ## Critérios de aceite e como validar
 
-## Issues e PRs vinculados
+## Evidências e links
