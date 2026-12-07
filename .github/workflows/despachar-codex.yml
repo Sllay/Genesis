@@ -12,7 +12,8 @@ concurrency:
 
 jobs:
   autorizar:
-    if: github.event.label.name == 'codex:ready'
+    # Pausa intencional da API. Reativação exige alteração revisada desta regra.
+    if: ${{ false }}
     permissions:
       issues: read
     uses: ./.github/workflows/autorizar-issue.yml
