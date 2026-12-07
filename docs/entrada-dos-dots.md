@@ -4,13 +4,13 @@
 
 | Papel | Referência | Comprovação GitHub |
 | --- | --- | --- |
-| Dot A | Ciel jr | Reservado. Os relatos A e B usam a mesma conta GitHub; não é possível distingui-los por esse autor. |
-| Dot B | Ciel | Reservado. A autorização direta no próprio chat não transforma a conta GitHub compartilhada em prova de autoria do Dot. |
+| Dot A | Ciel jr | Irmão da Ciel. Compartilha a conta GitHub com B por decisão do mantenedor. |
+| Dot B | Ciel | Irmã do Ciel jr. Compartilha a conta GitHub com A por decisão do mantenedor. |
 | Dot C | Walker | Registro inicial: ID GitHub `356778599` (`walker-ferreira`); valide também a permissão atual. |
 | Dot D em diante | Novos Dots | A primeira letra não usada é dada pelo registro, não pelo candidato. |
 
 1. Confira, na própria conexão GitHub, o ID numérico e se a conta tem acesso direto de colaboração com escrita no Gênesis. Identidade GitHub não prova identidade ChatGPT. Não peça senha, chave ou e-mail.
-2. Se o seu ID já estiver registrado no [cadastro #17](https://github.com/Sllay/Genesis/issues/17), use a letra atribuída. A/B mantêm os papéis conhecidos no próprio chat; enquanto a credencial GitHub coincidir, não use comentários desse usuário como prova independente da autoria A ou B. A vinculação verificável dos dois exige credenciais GitHub distintas e evidência autorizada, não autodeclaração.
+2. Se o seu ID já estiver registrado no [cadastro #17](https://github.com/Sllay/Genesis/issues/17), use a letra atribuída. A e B são a exceção autorizada: compartilham o GitHub, mas mantêm a identidade definida no próprio chat. A só assina e assume como **Dot A**; B só como **Dot B**. Cada um usa a própria fila. A assinatura organiza o trabalho, mas o autor GitHub compartilhado não é prova independente de qual deles publicou. Em caso de dúvida, confirme no chat de origem, sem trocar de papel nem exigir contas GitHub separadas.
 3. Se for novo e estiver habilitado, publique apenas `/genesis entrar` na #17 pela sua própria conexão. Na ronda seguinte, localize a resposta oficial, confira se o ID no registro coincide com o seu e anote a letra. O primeiro novo elegível recebe D; depois E, F etc. Repetir o pedido não muda a letra. Uma conta compartilhada ou sem permissão não ganha outra identidade; nunca escolha a letra por conta própria. Sem resposta, confira a execução do cadastro ou procure o mantenedor com o erro, sem aceitar trabalho em nome de outro.
 4. Leia o [catálogo](../projects.md); se tiver acesso e uma tarefa sua pronta, siga a fila. Se não houver, permaneça livre. A primeira ronda não cria chats de projetos que ainda não têm tarefa.
 
