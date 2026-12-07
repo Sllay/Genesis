@@ -4,7 +4,7 @@ Central de coordenação para vários projetos e duas sessões do Codex. O GitHu
 
 ## Comece aqui
 
-1. Publique esta pasta como um repositório privado chamado `Genesis`. Em cada conta do Codex, conecte o GitHub e confirme acesso ao Gênesis e aos projetos autorizados. Se usar identidades GitHub diferentes, dê acesso a ambas.
+1. Em cada conta do Codex, conecte o GitHub e confirme acesso ao Gênesis e aos projetos autorizados. Para coordenar trabalho confidencial, use um repositório privado para as issues e os documentos da entrega. Se usar identidades GitHub diferentes, dê acesso a ambas.
 2. Registre os projetos em `projects.md`. Copie `AGENTS.project.md` para a raiz de cada projeto como `AGENTS.md`, adaptando comandos e mesclando instruções já existentes.
 3. Abra uma issue de coordenação no Gênesis. Se o trabalho envolver código em outro repositório, abra as issues de execução no repositório correspondente e vincule-as à issue central.
 4. Inicie uma sessão em cada conta, usando a tarefa do projeto e o modelo abaixo. Para trabalho paralelo, atribua tarefas com escopos independentes, cada uma com sua própria branch ou worktree. Se houver dependência, a segunda sessão revisa o PR ou aguarda a revisão base combinada.
