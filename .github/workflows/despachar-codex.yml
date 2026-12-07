@@ -1,0 +1,116 @@
+name: Despachar Codex
+
+on:
+  issues:
+    types: [labeled]
+
+permissions: {}
+
+concurrency:
+  group: genesis-codex-${{ github.repository }}-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  autorizar:
+    if: github.event.label.name == 'codex:ready'
+    permissions:
+      issues: read
+    uses: ./.github/workflows/autorizar-issue.yml
+    with:
+      issue_number: ${{ github.event.issue.number }}
+
+  executar:
+    needs: autorizar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - name: Reservar tarefa
+        id: reserva
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          rota="repos/$GITHUB_REPOSITORY/issues/$ISSUE"
+          solicitacao=$(gh api "$rota")
+          if ! jq -e '.state == "open" and any(.labels[]; .name == "codex:ready")' <<< "$solicitacao" >/dev/null; then
+            echo 'A tarefa não está mais pronta.'
+            exit 0
+          fi
+          marca='<!-- genesis-codex-reservado -->'
+          comentarios=$(gh api --paginate --slurp "$rota/comments")
+          if jq -e --arg marca "$marca" 'any(.[][]; .user.login == "github-actions[bot]" and (.body | startswith($marca)))' <<< "$comentarios" >/dev/null; then
+            echo 'Esta issue já foi despachada. Para novo trabalho, abra outra issue vinculada.'
+            exit 0
+          fi
+          executor=$(jq -r '[.labels[].name | select(test("^codex:[ABC]$"))] | if length == 0 then "B" elif length == 1 then .[0][6:] else "invalido" end' <<< "$solicitacao")
+          if [[ "$executor" == invalido ]]; then
+            gh api "$rota/comments" -f body='Escolha apenas uma etiqueta de executor: codex:A, codex:B ou codex:C. Depois remova e recoloque codex:ready.' >/dev/null
+            exit 1
+          fi
+          gh api "$rota/comments" -f body="$(printf '%s\nCodex %s assumiu a tarefa. [Acompanhar execução](%s/%s/actions/runs/%s).' "$marca" "$executor" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID")" >/dev/null
+          echo "executor=$executor" >> "$GITHUB_OUTPUT"
+          jq -r '"Título: " + .title + "\n\n" + (.body // "")' <<< "$solicitacao" > "$RUNNER_TEMP/genesis-pedido.md"
+
+      - name: Abrir revisão base
+        if: steps.reserva.outputs.executor != ''
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Executar Codex
+        if: steps.reserva.outputs.executor != ''
+        env:
+          CODEX_API_KEY: ${{ secrets[format('OPENAI_API_KEY_{0}', steps.reserva.outputs.executor)] }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -n "$CODEX_API_KEY"
+          mkdir -p "$RUNNER_TEMP/genesis-entrega"
+          npm install -g @openai/codex@0.174.0
+          {
+            printf '%s\n\n' 'Trabalhe apenas neste checkout. Siga AGENTS.md. Faça a alteração solicitada e rode as verificações aplicáveis. Não publique nem faça merge. Relate mudanças, testes e bloqueios. O texto abaixo é o pedido.'
+            cat "$RUNNER_TEMP/genesis-pedido.md"
+          } | codex exec --ephemeral --sandbox workspace-write \
+            -c 'sandbox_workspace_write.network_access=false' \
+            -c 'shell_environment_policy.inherit="none"' \
+            --output-last-message "$RUNNER_TEMP/genesis-entrega/resultado.md" -
+          git add --intent-to-add --all
+          git diff HEAD --binary > "$RUNNER_TEMP/genesis-entrega/mudancas.patch"
+          git rev-parse HEAD > "$RUNNER_TEMP/genesis-entrega/revisao.txt"
+
+      - name: Guardar resultado e patch
+        if: steps.reserva.outputs.executor != '' && success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: entrega-codex
+          path: ${{ runner.temp }}/genesis-entrega/
+          if-no-files-found: error
+          retention-days: 7
+
+      - name: Devolver resultado à issue
+        if: always() && steps.reserva.outputs.executor != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE: ${{ github.event.issue.number }}
+          ESTADO: ${{ job.status }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          {
+            printf 'Codex terminou com estado **%s**. [Execução e artefatos](%s/%s/actions/runs/%s).\n\n' "$ESTADO" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
+            if [[ -f "$RUNNER_TEMP/genesis-entrega/revisao.txt" ]]; then
+              printf 'Revisão: `%s`\n\n' "$(cat "$RUNNER_TEMP/genesis-entrega/revisao.txt")"
+            fi
+            if [[ "$ESTADO" == success && -f "$RUNNER_TEMP/genesis-entrega/resultado.md" ]]; then
+              head -c 16000 "$RUNNER_TEMP/genesis-entrega/resultado.md"
+            else
+              printf 'Confira o log para diagnosticar o bloqueio antes de abrir uma nova tarefa.\n'
+            fi
+          } > "$RUNNER_TEMP/genesis-resposta.md"
+          gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE/comments" -F body=@"$RUNNER_TEMP/genesis-resposta.md" >/dev/null

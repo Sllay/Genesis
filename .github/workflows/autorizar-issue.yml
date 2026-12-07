@@ -1,0 +1,42 @@
+name: Autorizar pedido do Gênesis
+
+on:
+  workflow_call:
+    inputs:
+      issue_number:
+        description: Número da issue que abriu o pedido
+        required: true
+        type: number
+
+permissions:
+  issues: read
+
+jobs:
+  autorizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verificar o autor original no GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ISSUE_NUMBER: ${{ inputs.issue_number }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! "$ISSUE_NUMBER" =~ ^[1-9][0-9]*$ ]]; then
+            echo 'Pedido recusado: número de issue inválido.'
+            exit 1
+          fi
+
+          issue=$(gh api "repos/$GITHUB_REPOSITORY/issues/$ISSUE_NUMBER")
+          if ! jq -e '
+            .pull_request == null and
+            .state == "open" and
+            .user.type == "User" and
+            (.author_association == "OWNER" or .author_association == "COLLABORATOR")
+          ' <<< "$issue" >/dev/null; then
+            echo 'Pedido recusado: a issue precisa estar aberta e ser de um colaborador ou proprietário.'
+            exit 1
+          fi
+
+          echo 'Autor do pedido autorizado.'

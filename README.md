@@ -31,3 +31,23 @@ O despacho entre as duas contas é manual. As sessões compartilham o estado pel
 ## Projetos de longa duração
 
 Leia o [plano de integração](docs/projetos-de-longa-duracao.md) para versionar decisões, retomar entregas entre sessões e transformar falhas em verificações.
+
+## Despacho pelo GitHub
+
+1. Abra uma issue **no repositório que o Codex vai editar**, com objetivo,
+   escopo e critério de aceite. O autor precisa ser proprietário ou colaborador.
+2. Adicione `codex:A`, `codex:B` ou `codex:C` se quiser escolher a credencial.
+   O padrão é B. Um colaborador adiciona `codex:ready` por último.
+3. O Actions registra a reserva e publica o resultado na issue. Se houver
+   mudanças, revise o patch no artefato da execução e aplique em uma branch
+   de revisão. O workflow deixa a publicação do PR e o merge com os Dots.
+   Para tentar outra vez, abra uma nova issue vinculada.
+
+A execução usa a revisão da branch padrão no evento. Para habilitar em outro
+repositório, instale os dois workflows, crie as etiquetas e configure os
+Secrets `OPENAI_API_KEY_A`, `OPENAI_API_KEY_B` e `OPENAI_API_KEY_C` conforme os
+executores em uso. Os Secrets do Gênesis não são compartilhados com outros
+repositórios. Para trabalho privado, use issues e artifacts no repo privado.
+
+Os Dots podem consultar as issues em suas rondas, escolher o executor e revisar
+as entregas. Registre dependências e pedidos de ajuda na issue central.
