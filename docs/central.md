@@ -1,30 +1,37 @@
 # Central dos Dots e Codex
 
-O Gênesis reúne as issues, os PRs e os repasses das duas contas. Use [Projetos](../projects.md) para localizar repositórios.
+O Gênesis coordena entregas entre duas contas. A issue central descreve o resultado que você quer alcançar. Cada tarefa vinculada tem um responsável, uma entrega observável e as dependências para começar. Consulte [Projetos](../projects.md) para localizar o código.
 
-## Como os dois Dots trabalham
+## Escolha o ambiente pela tarefa
 
-| Participante | Responsabilidade |
-| --- | --- |
-| Dot da Conta A | Entender a tarefa A, preparar a abordagem, iniciar e acompanhar o trabalho no Codex A e registrar a entrega. |
-| Dot da Conta B | Entender a tarefa B, preparar a abordagem, iniciar e acompanhar o trabalho no Codex B e registrar a entrega. |
-| Codex de cada conta | Trabalhar no repositório, implementar a sua parte, rodar os testes e preparar o PR com o SHA testado. |
+Um Dot pode assumir a entrega, navegar, usar aplicativos e executar código no computador disponível. Pode chamar o Codex da própria conta quando uma parte do trabalho se beneficia de uma sessão dedicada ao repositório. Antes de dividir a tarefa, confira em cada conta quais recursos estão disponíveis e se o agente consegue abrir o projeto ou a prévia. O uso do computador local exige habilitação própria para o Dot.
 
-Os Dots podem assumir tarefas de desenvolvimento do começo ao fim, inclusive escrever propostas de código e pedir ao Codex para aplicar, testar e ajustar mudanças no repositório. Cada Dot trabalha com as permissões da própria conta. O GitHub guarda as decisões, os resultados e o ponto de retomada. No Gênesis público, registre apenas conteúdo adequado para publicação.
+- [Primeiros passos com seu Dot](https://help.openai.com/pt-br/articles/20001530-getting-started-with-your-dot)
+- [Navegador, rede e computador na nuvem](https://help.openai.com/pt-br/articles/20001554-managing-dots-in-chatgpt-workspaces)
+- [Tarefas do Codex iniciadas por Dots](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
 
-- [Dots no ChatGPT](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
-- [Acesso e permissões dos Dots](https://help.openai.com/pt-br/articles/20001529-dots-privacy-security-and-safety-faqs)
+## Exemplo de entrega com quatro contribuições
 
-## Piloto de implementação em paralelo
+Objetivo ilustrativo: permitir que uma pessoa baixe no navegador um CSV dos registros filtrados. Antes de dividir, combine os parâmetros de filtro, as colunas e o comportamento para uma lista vazia.
 
-1. Confirme nas duas contas o acesso ao repositório pelo Codex e a capacidade de preparar PRs.
-2. Abra uma issue central e duas issues de execução com o [modelo de tarefa](../.github/ISSUE_TEMPLATE/tarefa.md). Registre o SHA base comum, os arquivos de cada tarefa, o contrato entre as partes e os critérios de aceite.
-3. Envie o prompt abaixo aos dois Dots, com o link da issue de cada um. Por exemplo, a Conta A implementa uma função de exportação CSV e a Conta B implementa o comando que chama a função. Combine antes a assinatura da função, o formato da saída e o tratamento de erros.
-4. Cada conta abre seu PR em uma branch própria e registra na issue central o link, o SHA testado, os resultados e as pendências. Se uma tarefa depender do código da outra, registre essa dependência e combine a ordem de integração. Se ambas precisarem editar o mesmo arquivo, alinhe a divisão ou trabalhe em sequência.
-5. Rode os testes de integração com as duas partes juntas e registre o resultado na issue central. As contas podem revisar os PRs uma da outra usando o SHA entregue. O responsável pelo projeto decide o merge.
+| Responsável | O que pode construir | Quem usa a entrega |
+| --- | --- | --- |
+| Dot A | Usar o app atual, criar dados fictícios com itens dentro e fora do filtro e escrever um CSV esperado à mão. | Codex A usa a amostra para testar o exportador. Dot B usa o resultado esperado para conferir o download. |
+| Codex A | Implementar o exportador e testar a seleção de linhas, a ordem das colunas e o escape de caracteres. | Codex B integra a interface ao contrato combinado. |
+| Codex B | Implementar o botão, enviar os filtros ativos e tratar sucesso e falha. Começar com uma resposta simulada enquanto o exportador fica pronto. | Dot B exercita o fluxo na prévia integrada. |
+| Dot B | Escrever um script que compare o arquivo baixado com a amostra esperada. Quando a prévia estiver pronta, aplicar o filtro no navegador, baixar o CSV e rodar a comparação. | A equipe recebe um teste reutilizável e o resultado observado na versão integrada. |
 
-### Prompt para enviar a cada Dot
+Os papéis mudam conforme o projeto. Se o Dot tiver acesso ao repositório e puder concluir uma pequena correção com seu próprio computador, ele pode assumir o código, o teste e o PR. Abra outra frente quando houver uma entrega independente que possa avançar.
 
-> Você é responsável pela issue [link] no repositório [owner/repo], a partir do commit [SHA base]. Leia a issue central [link] e confirme os arquivos da sua tarefa e o contrato com a outra conta. Prepare a abordagem e inicie uma tarefa no Codex da sua conta para implementar, testar e preparar um PR em uma branch própria. Acompanhe os resultados, trate os bloqueios da sua parte e registre na issue central o PR, o SHA testado, os testes e o que a outra conta precisa saber.
+## Coordenação pelo GitHub
 
-O piloto começa com uma mensagem sua para cada Dot. Para uma entrega em sequência ou uma revisão específica, passe à outra conta a issue, o PR e o SHA que ela deve usar.
+1. Abra a issue central e use o [modelo de tarefa](../.github/ISSUE_TEMPLATE/tarefa.md) para distribuir o trabalho. Cada frente registra o responsável, o que pode editar, a revisão base, a saída esperada e onde vai entregá-la.
+2. Envie a cada Dot o link inicial da sua tarefa. Quem assumir uma implementação usa branch própria. Se uma dependência atrasar, registre o que falta e avance na parte independente.
+3. Ao entregar, publique o link do artefato ou PR na issue, com a versão, o que foi verificado e quem já pode continuar. Para resultados no navegador, identifique a prévia e sua revisão, os passos, o esperado e o observado. Use o repositório privado do projeto para evidências privadas.
+4. Quem integra testa as partes juntas. No exemplo, o aceite exige que o arquivo baixado da prévia integrada contenha os dados filtrados esperados. O responsável pelo projeto decide o merge.
+
+O piloto usa uma mensagem inicial em cada conta. A issue compartilhada permite retomar o trabalho nas duas contas. O envio automático de tarefas de uma conta para outra ainda precisa de uma integração validada.
+
+### Mensagem inicial para cada Dot
+
+> Assuma a tarefa [link] da entrega [issue central]. O resultado esperado é [artefato ou comportamento]. Confira o que já existe e as dependências. Use seu navegador, computador, aplicativos conectados ou Codex conforme o trabalho pedir. Se abrir uma tarefa no Codex, delimite a parte dele e avance na sua. Registre o resultado verificável e indique quem pode continuar a partir dele.
