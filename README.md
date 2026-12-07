@@ -27,3 +27,7 @@ O despacho entre as duas contas é manual. As sessões compartilham o estado pel
 - [Worktrees no Codex](https://developers.openai.com/codex/app/worktrees)
 - [Fluxos de desenvolvimento com Codex](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
 - [Cobrança do ChatGPT e da API](https://help.openai.com/en/articles/9039756-managing-billing-for-chatgpt-and-the-api-platform)
+
+## Projetos de longa duração
+
+Leia o [plano de integração](docs/projetos-de-longa-duracao.md) para versionar decisões, retomar entregas entre sessões e transformar falhas em verificações.
