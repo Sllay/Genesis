@@ -2,6 +2,8 @@
 
 A rota oficial deste projeto é usar o **Codex da conta autorizada** pelo próprio chat. API por chave e despacho GitHub Actions estão **temporariamente pausados**. Não tente outra conta, credenciais emprestadas, API, CLI ou gastos extras como substituto.
 
+**Modelo e esforço:** para a Amora, use Sol como padrão quando a própria sessão oferecer essa opção, e esforço médio no Codex. Astral não é o padrão. Se a sessão não disponibilizar o modelo ou o nível solicitado, registre a limitação em vez de mudar silenciosamente.
+
 ## Antes de executar
 
 1. Confira a issue, o repositório, a revisão base, o escopo e o aceite. Se a tarefa é do Dot, não a declare como execução do Codex até ter evidência.
