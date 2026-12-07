@@ -1,8 +1,8 @@
 # Gênesis
 
-Central de coordenação para vários projetos e duas sessões do Codex. O GitHub guarda as tarefas, decisões e entregas. Cada conta abre a sua sessão e recebe o link ou o conteúdo da tarefa. Os chats do ChatGPT também podem produzir especificações, critérios de aceite e análises para registrar nas issues.
+Central de coordenação para Dot A, Codex A, Dot B e Codex B. Cada entrega usa uma issue central para acompanhar responsáveis, artefatos, bloqueios e repasses.
 
-Para testar como os Dots do ChatGPT iniciam tarefas no Codex e passam trabalho entre as duas contas, siga o [piloto da central](docs/central.md).
+Para começar por uma entrega real, abra o [piloto em andamento](docs/central.md#piloto-em-andamento).
 
 ## Comece aqui
 

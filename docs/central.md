@@ -35,3 +35,26 @@ O piloto usa uma mensagem inicial em cada conta. A issue compartilhada permite r
 ### Mensagem inicial para cada Dot
 
 > Assuma a tarefa [link] da entrega [issue central]. O resultado esperado é [artefato ou comportamento]. Confira o que já existe e as dependências. Use seu navegador, computador, aplicativos conectados ou Codex conforme o trabalho pedir. Se abrir uma tarefa no Codex, delimite a parte dele e avance na sua. Registre o resultado verificável e indique quem pode continuar a partir dele.
+
+## Piloto em andamento
+
+Abra a [issue central](https://github.com/Sllay/Genesis/issues/2) para encontrar a revisão entregue e o status atual. O piloto usa o próprio Gênesis e o [PR #1](https://github.com/Sllay/Genesis/pull/1).
+
+| Participante | Tarefa e próximo consumidor |
+| --- | --- |
+| Codex A | [Preparar a verificação](https://github.com/Sllay/Genesis/issues/3) para o Codex B |
+| Dot A | [Percorrer a entrada do piloto](https://github.com/Sllay/Genesis/issues/4) para o Dot B |
+| Codex B | [Repetir a checagem em checkout limpo](https://github.com/Sllay/Genesis/issues/5) para o Dot B |
+| Dot B | [Auditar o repasse](https://github.com/Sllay/Genesis/issues/6) para o responsável pelo merge |
+
+Na raiz de um checkout na revisão indicada na issue, execute:
+
+```sh
+bash scripts/verificar-piloto.sh
+```
+
+O teste local verifica arquivos e referências do percurso. Para testar a passagem completa, abra a issue real, siga a tarefa atribuída e publique a evidência. Em um teste no navegador, anote o link da revisão renderizada, os passos e o que apareceu.
+
+### Capacidade por sessão
+
+Registre na issue de execução as capacidades relevantes: GitHub leitura e escrita, ambiente do repositório, navegador, computador, aplicativos conectados e prévia. Use **verificado** com ação e resultado, **pendente** quando ainda não foi exercitado ou **bloqueado** com o erro e a dependência. Identifique a conta e o agente. Se não houver interface ou prévia no escopo, indique isso junto ao status.
