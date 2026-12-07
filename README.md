@@ -31,3 +31,13 @@ O despacho entre as duas contas é manual. As sessões compartilham o estado pel
 ## Projetos de longa duração
 
 Leia o [plano de integração](docs/projetos-de-longa-duracao.md) para versionar decisões, retomar entregas entre sessões e transformar falhas em verificações.
+
+## Autorização de pedidos automáticos
+
+Antes de chamar o Codex, o workflow de despacho deve executar
+`.github/workflows/autorizar-issue.yml` como job reutilizável, passando o número
+da issue. O job de execução precisa depender do job de autorização com `needs`
+e usar a condição padrão de sucesso. A autorização consulta o autor original
+pela API do GitHub e aceita apenas proprietário ou colaborador em issue aberta.
+Falhas na consulta bloqueiam o despacho. O texto da issue e etiquetas não
+concedem acesso. Essa checagem também se aplica a reexecuções.
