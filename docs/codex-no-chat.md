@@ -19,3 +19,10 @@ A rota oficial deste projeto é usar o **Codex da conta autorizada** pelo própr
 > Continue o trabalho do projeto [nome]: issue [link], repositório [owner/repo], base [branch e SHA]. Leia o AGENTS.md do repositório. O escopo é [escopo], o aceite é [critérios]. Não mexa fora desse recorte. Use branch/worktree exclusiva quando houver alteração. Relate revisão, comandos executados, resultados, pendências e próximo passo; não faça merge ou deploy por conta desta mensagem.
 
 Depois, verifique o resultado e publique o resumo na issue. Registre separadamente **Codex confirmado**, **tarefa de nuvem do Dot** ou **não conseguiu despachar**. A distinção importa para pilotos em contas diferentes. O titular e seu Dot podem usar o mesmo chat quando a superfície oferece acesso aos dois; o GitHub continua sendo o ponto de repasse entre contas.
+
+## Quando a cota do Codex acabar
+
+1. Só acione este fluxo se o Codex sinalizar limite de uso. Registre a tarefa pendente, a conta afetada (sem e-mail, IDs ou credenciais) e a hora do primeiro bloqueio confirmado.
+2. Programe **um retorno em 5 horas e 10 minutos**, contado do bloqueio, para essa conta e tarefa. Se o produto informar uma liberação posterior, respeite esse horário. Não crie timer preventivo, nem reinicie a contagem por olhar a fila. Erros de login, permissão ou rede são bloqueios diferentes.
+3. Enquanto espera, avance no que não depende do Codex e não consome a cota bloqueada. Não mude de conta ou modelo para contornar o limite, não ligue API por chave e não crie outro chat.
+4. Quando o timer tocar, verifique a disponibilidade e retome a tarefa no **mesmo chat do projeto**, no mesmo escopo. Os 5h10 são o nosso intervalo de tentativa, não garantia de liberação. Se continuar limitado, anote o novo erro e siga a próxima janela informada; se não houver, reprograme uma única checagem em 5h10 a partir da nova recusa, sem disparos repetidos. Pare se a tarefa já tiver sido concluída, cancelada ou substituída.
