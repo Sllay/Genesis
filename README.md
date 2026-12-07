@@ -2,7 +2,7 @@
 
 Central de coordenação para vários projetos e duas sessões do Codex. O GitHub guarda as tarefas, decisões e entregas. Cada conta abre a sua sessão e recebe o link ou o conteúdo da tarefa. Os chats do ChatGPT também podem produzir especificações, critérios de aceite e análises para registrar nas issues.
 
-Para testar a passagem de trabalho entre as duas contas e cadastrar os Dots, siga o [piloto da central](docs/central.md).
+Para testar como os Dots do ChatGPT iniciam tarefas no Codex e passam trabalho entre as duas contas, siga o [piloto da central](docs/central.md).
 
 ## Comece aqui
 
